@@ -1,0 +1,1 @@
+# viesu-nams-paraugs
