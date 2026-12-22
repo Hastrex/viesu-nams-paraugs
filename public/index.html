@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<title>Viesu nams Dūmakas</title>
+<meta name="description" content="Viesu nama mājaslapas paraugs: kāzas, pirts, cenas un pieteikuma forma. Viesu nams ir izdomāts.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2228);--ink:light-dark(#12313a,#eaf3f0);--soft:light-dark(#fbe3d6,#173a42);--line:light-dark(#c9d6d6,#34565d);--pond:#12414b;--red:#c2352b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(30px,4.4vw,42px)}h3{font-size:22px}
+p{margin:0;max-width:62ch}svg{display:block;width:100%}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:0;border-radius:6px;background:var(--red);color:#fff;font:600 17px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#a52a21}:focus-visible{outline:3px solid #f2a65a;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:#f7d9a8;color:#3b2410;font-size:15px;padding:8px max(5vw,16px);text-align:center}.demo p{margin:auto}
+.hero{background:#12414b;color:#fff}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12px max(5vw,16px)}
+.top b{font:600 24px Fraunces,Georgia,serif;margin-right:auto}
+.top a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.top a:hover{text-decoration:underline}
+#lang{min-height:44px;min-width:60px;border:1px solid #9cc3c4;border-radius:6px;background:none;color:#fff;font:600 16px Figtree,sans-serif;cursor:pointer}
+.scene{height:clamp(270px,44vw,500px)}.scene svg{height:100%}
+.say{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding:28px max(5vw,16px) 44px;max-width:1290px;margin:auto}
+.say div{display:grid;gap:18px;justify-items:start}
+@media(max-width:640px){.say{grid-template-columns:minmax(0,1fr)}.top nav{order:3;width:100%}}
+.top nav{display:flex;gap:20px}
+</style>
+<div class="demo"><p data-en="Sample website. The guest house, prices and contacts are made up.">Mājaslapas paraugs. Viesu nams, cenas un kontakti ir izdomāti.</p></div>
+<header class="hero">
+<div class="top"><b>Dūmakas</b>
+<nav><a href="#kazas" data-en="Weddings">Kāzas</a><a href="#pirts" data-en="Sauna">Pirts</a><a href="#cenas" data-en="Prices">Cenas</a></nav>
+<button id="lang" type="button" aria-label="Switch to English">EN</button></div>
+<div class="scene"><svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Pirts un viesu nams pie dīķa vasaras vakarā">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5d6f9c"/><stop offset=".55" stop-color="#e79a8d"/><stop offset="1" stop-color="#fbd29a"/></linearGradient>
+<linearGradient id="wat" x2="0" y2="1"><stop stop-color="#e9a48d"/><stop offset=".5" stop-color="#5f7c8c"/><stop offset="1" stop-color="#12414b"/></linearGradient>
+<linearGradient id="sm" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
+</defs>
+<rect width="1200" height="340" fill="url(#sky)"/>
+<circle cx="800" cy="246" r="44" fill="#fff0c4"/>
+<path d="M0 270q90-46 190-22t210-14 230 12 220-18 190 16 160-14v110H0z" fill="#8a7a93"/>
+<path d="M0 300q60-40 130-24t150-22 170 26 190-14 180 12 200-20 180 14v76H0z" fill="#4d5f74"/>
+<path d="M0 322q300-26 620-10t580-8v60H0z" fill="#5c7a4c"/>
+<rect y="350" width="1200" height="150" fill="url(#wat)"/>
+<path d="M0 334q280-10 560 8t640-6v18q-320 14-640 4T0 366z" fill="#3e5e3c"/>
+<!-- maja -->
+<path d="M760 236h270v102H760z" fill="#d9b78a"/><path d="M930 236h100v102H930z" fill="#b48a62"/>
+<path d="M738 240l62-78h200l54 78z" fill="#8d3b33"/><path d="M1000 162l54 78H930z" fill="#6f2b28"/>
+<path d="M860 146h22v30h-22z" fill="#7b5044"/>
+<g fill="#ffe08a" stroke="#fff6df" stroke-width="4"><path d="M782 262h34v38h-34zM836 262h34v38h-34zM952 262h34v38h-34z"/></g>
+<path d="M890 266h30v72h-30z" fill="#5e3a2c"/>
+<!-- lampinas -->
+<path d="M452 210q80 58 158 20t150-6" fill="none" stroke="#3a3340" stroke-width="2"/>
+<g fill="#fff1b0"><circle cx="478" cy="228" r="5"/><circle cx="510" cy="242" r="5"/><circle cx="545" cy="247" r="5"/><circle cx="580" cy="242" r="5"/><circle cx="614" cy="229" r="5"/><circle cx="650" cy="219" r="5"/><circle cx="688" cy="216" r="5"/><circle cx="726" cy="219" r="5"/></g>
+<!-- galds -->
+<path d="M530 308h190v9H530z" fill="#fffaf0"/><path d="M530 317h190l-4 14H534z" fill="#e5d6c4"/><path d="M546 331h6v16h-6zM698 331h6v16h-6z" fill="#5e3a2c"/>
+<g fill="#c2352b"><circle cx="570" cy="302" r="6"/><circle cx="625" cy="302" r="6"/><circle cx="680" cy="302" r="6"/></g>
+<!-- pirts -->
+<path d="M352 158c-24-40 30-58 4-104 44 34 6 66 24 104z" fill="url(#sm)"/>
+<path d="M354 156h24v44h-24z" fill="#58423f"/>
+<path d="M232 256h210v96H232z" fill="#7a4c35"/><path d="M360 256h82v96h-82z" fill="#5c3728"/>
+<g stroke="#5c3728" stroke-width="3"><path d="M232 274h128M232 292h128M232 310h128M232 328h128"/></g>
+<path d="M208 260l72-82h130l58 82z" fill="#39464f"/><path d="M410 178l58 82H360z" fill="#28343c"/>
+<path d="M256 276h44v36h-44z" fill="#ffd76f" stroke="#f3e2c6" stroke-width="4"/><path d="M382 280h34v72h-34z" fill="#ffcf66"/>
+<path d="M300 352h170l26 58h-24l-18-40H300z" fill="#a87a55"/><path d="M318 370h9v34h-9zM412 370h9v40h-9z" fill="#5c3728"/>
+<!-- atspulgi -->
+<g fill="#ffdf8a" opacity=".55"><path d="M262 384h34v5h-34zM268 398h24v4h-24zM786 374h28v5h-28zM840 374h28v5h-28zM792 388h18v4h-18zM954 374h30v5h-30zM772 404h60v4h-60zM784 420h36v3h-36z"/></g>
+<!-- berzi, niedres -->
+<g fill="#f4efe6"><path d="M92 120h14l4 236H88zM1112 96h16l5 254h-26z"/></g><g fill="#2f2b30"><path d="M91 180h12v4H91zM96 226h12v4H96zM89 282h12v4H89zM1112 160h12v4h-12zM1116 220h13v4h-13zM1109 280h13v4h-13z"/></g>
+<path d="M100 30c60 0 92 58 80 112s-52 66-86 62-82-32-78-90S52 30 100 30z" fill="#5f8a4c"/><path d="M100 30c-48 0-80 34-84 84s34 86 78 90c-40-54-44-120 6-174z" fill="#41683d"/>
+<path d="M1120 0c60 6 90 62 78 122s-54 78-88 72-84-46-74-106S1070-4 1120 0z" fill="#5f8a4c"/><path d="M1198 122c-12 60-54 78-88 72 46-40 62-120 10-194 60 6 90 62 78 122z" fill="#41683d"/>
+<g stroke="#1d3a33" stroke-width="5" stroke-linecap="round" fill="none"><path d="M30 500q6-70-6-124M62 500q0-60 14-104M98 500q-2-50 4-84M1090 500q2-60-8-96M1128 500q0-80 10-126M1170 500q-4-60 8-104"/></g>
+<g fill="#6b3f2a"><rect x="18" y="352" width="11" height="34" rx="5"/><rect x="1133" y="350" width="11" height="34" rx="5"/><rect x="71" y="372" width="11" height="30" rx="5"/></g>
+</svg></div>
+<div class="say"><div><h1 data-en="Weddings, sauna and quiet evenings by the pond">Kāzas, pirts un klusi vakari pie dīķa</h1><a class="btn" href="#pieteikt" data-en="Ask about a date">Jautāt par datumu</a></div>
+<p data-en="A country guest house in Latvia for celebrations of up to 60 guests, with beds for 30. The whole place is yours: no strangers next door.">Lauku viesu nams svinībām līdz 60 viesiem, ar naktsmītnēm 30 cilvēkiem. Visa māja un pagalms ir tikai Jūsu.</p></div>
+</header>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 56px;align-items:center}
+.txt{display:grid;gap:18px}.txt ul{margin:0;padding:0;list-style:none}.txt li{padding:11px 0;border-top:1px solid var(--line)}.txt li b{display:block}
+.pic{border-radius:10px;overflow:hidden}
+#pirts{background:#7a2f2a;color:#fff}#pirts li{border-color:#b56d62}
+</style>
+<section class="band" id="kazas"><div class="in duo">
+<div class="txt"><h2 data-en="A wedding with room to dance">Kāzas, kur pietiek vietas dejām</h2>
+<p data-en="Hold the ceremony by the water, dinner in the hall and dance in the yard until morning.">Ceremonija pie ūdens, vakariņas zālē un dejas pagalmā līdz rītam.</p>
+<ul><li><b data-en="Hall for 60 guests">Zāle 60 viesiem</b><span data-en="Tables, chairs, tableware and a kitchen for your caterers">Galdi, krēsli, trauki un virtuve Jūsu pavāriem</span></li>
+<li><b data-en="Beds for 30">Naktsmītnes 30 viesiem</b><span data-en="8 rooms, plus space for tents and campers">8 istabas, kā arī vieta teltīm un kemperiem</span></li>
+<li><b data-en="Rain plan included">Risinājums lietum</b><span data-en="A covered terrace seats everyone">Zem terases jumta pietiek vietas visiem</span></li></ul></div>
+<div class="pic"><svg viewBox="0 0 560 440" role="img" aria-label="Klāts kāzu galds ar ziediem un svecēm">
+<rect width="560" height="440" fill="#f3b9a0"/><path d="M0 0h560v96q-280 70-560 0z" fill="#e58f7c"/>
+<path d="M0 60q140 80 280 40t280-30" fill="none" stroke="#5e3a2c" stroke-width="3"/><g fill="#fff3bd"><circle cx="60" cy="90" r="9"/><circle cx="130" cy="108" r="9"/><circle cx="204" cy="112" r="9"/><circle cx="280" cy="101" r="9"/><circle cx="356" cy="86" r="9"/><circle cx="430" cy="78" r="9"/><circle cx="506" cy="74" r="9"/></g>
+<path d="M0 300h560v140H0z" fill="#fffaf2"/><path d="M0 300h560v22H0z" fill="#ecdccb"/>
+<g fill="#fff"><path d="M118 190h14v100h-14zM428 170h14v120h-14z"/></g><g fill="#f7b733"><path d="M125 156q16 20 0 34-16-14 0-34zM435 136q16 20 0 34-16-14 0-34z"/></g><path d="M104 288h42v14h-42zM414 288h42v14h-42z" fill="#b98a3e"/>
+<path d="M240 224h80l-12 80h-56z" fill="#12414b"/><path d="M296 224h24l-12 80h-22z" fill="#0c2e36"/>
+<g fill="#4c7443"><path d="M280 226q-90-10-104-70 74 0 104 70zM280 226q90-10 104-70-74 0-104 70zM280 226q-44-56-18-112 42 46 18 112z"/></g>
+<g fill="#c2352b"><circle cx="232" cy="172" r="26"/><circle cx="326" cy="166" r="28"/></g><g fill="#fff"><circle cx="280" cy="142" r="28"/><circle cx="280" cy="200" r="22"/></g><g fill="#f7b733"><circle cx="280" cy="142" r="9"/><circle cx="280" cy="200" r="7"/><circle cx="232" cy="172" r="8"/><circle cx="326" cy="166" r="9"/></g>
+<g fill="#fff" stroke="#d9c6b2" stroke-width="4"><ellipse cx="130" cy="372" rx="78" ry="26"/><ellipse cx="430" cy="372" rx="78" ry="26"/></g><g fill="#f6e4d6"><ellipse cx="130" cy="370" rx="46" ry="14"/><ellipse cx="430" cy="370" rx="46" ry="14"/></g></svg></div>
+</div></section>
+
+<section class="band" id="pirts"><div class="in duo">
+<div class="pic"><svg viewBox="0 0 560 400" role="img" aria-label="Pirts lāva ar slotu, spaini un karstu krāsni">
+<rect width="560" height="400" fill="#c98f5c"/><g stroke="#a86f42" stroke-width="4"><path d="M0 50h560M0 100h560M0 150h560M0 200h560M0 250h560"/></g>
+<path d="M0 206h350v28H0z" fill="#efc58f"/><path d="M0 234h350v14H0z" fill="#8f5c36"/><path d="M0 296h400v28H0z" fill="#efc58f"/><path d="M0 324h400v76H0z" fill="#8f5c36"/>
+<path d="M60 44h100v84H60z" fill="#f7c9a0" stroke="#7a4c2c" stroke-width="9"/><path d="M64 100q46-24 92 0v24H64z" fill="#5f8a4c"/>
+<path d="M186 146h66l-8 60h-50z" fill="#7d4e2f"/><path d="M188 158h62M191 188h56" stroke="#d8b13f" stroke-width="6"/><path d="M230 148l54-52" stroke="#efc58f" stroke-width="9" stroke-linecap="round"/>
+<path d="M70 296l70-22" stroke="#7d4e2f" stroke-width="14" stroke-linecap="round"/><path d="M136 276q40-54 116-40 34 20 8 46-62 26-124-6z" fill="#5f8a4c"/><path d="M136 276q60-10 128 2-60 30-128-2z" fill="#3e6238"/>
+<path d="M424 190h120v210H424z" fill="#2e3a40"/><path d="M510 190h34v210h-34z" fill="#202a2f"/><path d="M466 0h30v160h-30z" fill="#202a2f"/>
+<path d="M444 290h62v62h-62z" fill="#f7a63a"/><path d="M475 298q26 28 0 50-26-20 0-50z" fill="#fff0b0"/>
+<g fill="#8b9296"><ellipse cx="448" cy="182" rx="26" ry="17"/><ellipse cx="490" cy="176" rx="28" ry="20"/><ellipse cx="528" cy="184" rx="22" ry="15"/></g>
+<g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".6"><path d="M446 146q-18-24 0-46t0-44M526 146q-18-24 0-46t0-44"/></g></svg></div>
+<div class="txt"><h2 data-en="A wood-fired sauna, then straight into the pond">Malkas pirts, un pēc tam uzreiz dīķī</h2>
+<p data-en="We heat the sauna before you arrive. Birch whisks, towels and herbal tea are ready.">Pirti izkurinām pirms Jūsu ierašanās. Slotas, dvieļi un zāļu tēja jau gaida.</p>
+<ul><li><b data-en="Sauna for 8 people">Pirts 8 cilvēkiem</b><span data-en="With a lounge, fireplace and terrace above the water">Ar atpūtas telpu, kamīnu un terasi virs ūdens</span></li>
+<li><b data-en="Outdoor hot tub">Kubls ārā</b><span data-en="Heated all year round">Kurinām visu gadu</span></li>
+<li><b data-en="Fishing, boat and SUP boards">Makšķerēšana, laiva un SUP dēļi</b><span data-en="Free for overnight guests">Bez maksas viesiem, kas paliek pa nakti</span></li></ul></div>
+</div></section>
+
+<style>
+.pr{margin:26px 0 14px}.pr div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.pr span{display:block;opacity:.85}.pr strong{font:600 clamp(24px,4vw,34px) Fraunces,Georgia,serif;white-space:nowrap;flex:none}
+#pieteikt{background:var(--soft)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:600}.w{grid-column:1/-1}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid light-dark(#72898d,#7fa0a4);border-radius:6px;background:var(--bg);color:var(--ink);font:16px Figtree,system-ui,sans-serif}
+#ok{font-weight:600}
+footer{background:var(--pond);color:#fff}footer .in{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between}footer b{font:600 24px Fraunces,Georgia,serif}
+</style>
+<section class="band" id="cenas"><div class="in"><h2 data-en="Prices">Cenas</h2>
+<div class="pr">
+<div><p><b data-en="Wedding weekend">Kāzu nedēļas nogale</b><span data-en="Friday to Sunday, whole place, hall, 30 beds and sauna">No piektdienas līdz svētdienai: visa teritorija, zāle, 30 gultasvietas un pirts</span></p><strong>1 400 €</strong></div>
+<div><p><b data-en="Celebration for one day">Svinības vienai dienai</b><span data-en="Hall, kitchen and yard, up to 60 guests">Zāle, virtuve un pagalms, līdz 60 viesiem</span></p><strong>450 €</strong></div>
+<div><p><b data-en="Sauna evening">Pirts vakars</b><span data-en="4 hours, up to 8 people">4 stundas, līdz 8 cilvēkiem</span></p><strong>120 €</strong></div>
+<div><p><b data-en="Room for two">Istaba diviem</b><span data-en="One night with breakfast">Viena nakts ar brokastīm</span></p><strong>60 €</strong></div>
+</div><p data-en="Sample prices, to show how a price list looks.">Cenas ir paraugs, lai parādītu, kā izskatās cenrādis.</p></div></section>
+
+<section class="band" id="pieteikt"><div class="in duo" style="align-items:start">
+<div class="txt"><h2 data-en="Is your date free?">Vai Jūsu datums ir brīvs?</h2><p data-en="Write to us directly, without a booking site in between. Tell us the date and the number of guests, and we will reply with a price.">Rakstiet mums tieši, bez rezervāciju vietnes starpniecības. Norādiet datumu un viesu skaitu, un mēs atbildēsim ar cenu.</p></div>
+<form id="f">
+<label class="w"><span data-en="Name">Vārds</span><input id="vards" required autocomplete="name"></label>
+<label class="w"><span data-en="Phone or e-mail">Tālrunis vai e-pasts</span><input id="kontakts" required></label>
+<label><span data-en="Date">Datums</span><input id="datums" type="date" required></label>
+<label><span data-en="Guests">Viesu skaits</span><input id="viesi" type="number" min="1" max="60" value="30"></label>
+<label class="w"><span data-en="Occasion">Pasākums</span><select id="veids"><option value="k" data-en="Wedding">Kāzas</option><option value="s" data-en="Other celebration">Citas svinības</option><option value="p" data-en="Sauna evening">Pirts vakars</option><option value="n" data-en="Overnight stay">Nakšņošana</option></select></label>
+<label class="w"><span data-en="Anything else">Ko vēl mums zināt</span><textarea id="zina" rows="3"></textarea></label>
+<div class="w"><button class="btn" data-en="Send request">Nosūtīt pieteikumu</button></div>
+<p id="ok" class="w" role="status"></p>
+</form></div></section>
+
+<footer class="band"><div class="in"><div><b>Dūmakas</b><p data-en="A fictional guest house. Sample website.">Izdomāts viesu nams. Mājaslapas paraugs.</p></div><p data-en="On a real site, your phone, e-mail, map and Facebook link go here.">Īstā lapā šeit būs Jūsu tālrunis, e-pasts, karte un saite uz Facebook.</p></div></footer>
+
+<script>
+{
+const all=[...document.querySelectorAll('[data-en]')],btn=document.getElementById('lang'),ok=document.getElementById('ok'),f=document.getElementById('f');
+all.forEach(e=>e.dataset.lv=e.textContent);
+let en=false,sent=false;
+const msg=()=>ok.textContent=sent?(en?'This is a sample, so nothing was sent. On a real site the request would reach the owner by e-mail.':'Šis ir paraugs, tāpēc nekas netika nosūtīts. Īstā lapā pieteikums nonāktu saimnieka e-pastā.'):'';
+const set=v=>{en=v;all.forEach(e=>e.textContent=en?e.dataset.en:e.dataset.lv);document.documentElement.lang=en?'en':'lv';btn.textContent=en?'LV':'EN';btn.setAttribute('aria-label',en?'Pārslēgt uz latviešu valodu':'Switch to English');msg()};
+btn.addEventListener('click',()=>{set(!en);try{localStorage.setItem('lang',en?'en':'lv')}catch{}});
+try{if(localStorage.getItem('lang')==='en')set(true)}catch{}
+f.addEventListener('submit',e=>{e.preventDefault();sent=true;f.reset();msg()});
+}
+</script>
+</body>
+</html>

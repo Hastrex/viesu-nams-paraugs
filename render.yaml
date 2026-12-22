@@ -1,0 +1,6 @@
+services:
+  - type: web
+    runtime: static
+    name: viesu-nams-paraugs
+    buildCommand: "true"
+    staticPublishPath: public
