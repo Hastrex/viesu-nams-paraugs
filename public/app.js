@@ -65,11 +65,11 @@ $('gm').onclick = () => { st.g--; draw(); }; $('gp').onclick = () => { st.g++; d
 $('gex').onchange = e => { const i = +e.target.id[1]; st.on = [0, 1, 2].filter(x => x === i ? e.target.checked : st.on.includes(x)); draw(); };
 for (const l of ['lv', 'ru']) $('l' + l).onchange = () => { st.lang = l; lang(); };
 $('fm').onsubmit = async e => {
-  e.preventDefault(); const c = st.c, body = [`${T.nm}: ${$('who').value}`, $('how').value, `${T.site}: ${$('site').value || '–'}`, '', T.pr, `${T.wdl}: ${eur(c.wd)}`, `${T.wel}: ${eur(c.we)}`, `${T.incl}: ${c.inc}`, `${T.moreL}: ${eur(c.more)}`, `${T.maxL}: ${c.max}`, `${T.minL}: ${c.min}`, ...c.ex.map((x, i) => x[1] ? `${exName(i)}: ${eur(x[1])}` : '').filter(Boolean)].join('\n');
+  e.preventDefault(); const c = st.c, body = [`${T.nm}: ${$('who').value}`, $('how').value, `${T.site}: ${$('site').value || '–'}`, '', ...(JSON.stringify(c) === JSON.stringify(DEF) ? [T.same] : [T.pr, `${T.wdl}: ${eur(c.wd)}`, `${T.wel}: ${eur(c.we)}`, `${T.incl}: ${c.inc}`, `${T.moreL}: ${eur(c.more)}`, `${T.maxL}: ${c.max}`, `${T.minL}: ${c.min}`, ...c.ex.map((x, i) => x[1] ? `${exName(i)}: ${eur(x[1])}` : '').filter(Boolean)])].join('\n');
   const show = t => { $('sent').textContent = t + '\n\n' + body; $('cp').hidden = false; $('cp').textContent = T.copy; $('cp').onclick = async () => { try { await navigator.clipboard.writeText(body); $('cp').textContent = T.done; } catch { getSelection().selectAllChildren($('sent')); } }; };
   if (FORM) {
     const b = $('go'); b.disabled = true; $('cp').hidden = true; $('sent').textContent = T.busyS;
-    try { const r = await fetch(FORM, { method: 'POST', body: new URLSearchParams({ name: $('who').value, contact: $('how').value, type: 'Viesu kalendārs', about: body, website: $('trap').value }), headers: { Accept: 'application/json' } }); if (!r.ok) throw 0; $('sent').textContent = T.okS; $('fm').reset(); }
+    try { const r = await fetch(FORM, { method: 'POST', body: new URLSearchParams({ name: $('who').value, contact: $('how').value, type: 'Viesu kalendārs', about: body.split('\n').slice(2).join('\n'), website: $('trap').value }), headers: { Accept: 'application/json' } }); if (!r.ok) throw 0; $('sent').textContent = T.okS; $('fm').reset(); }
     catch { show(T.fail(CONTACT.email)); }
     b.disabled = false; return;
   }
