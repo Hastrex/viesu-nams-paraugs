@@ -52,6 +52,7 @@ function lang() {
   for (const l of ['lv', 'ru']) $('l' + l).checked = l === st.lang;
   $('ph').alt = T.alt; $('mode').setAttribute('aria-label', T.modes); $('gm').setAttribute('aria-label', T.less); $('gp').setAttribute('aria-label', T.more);
   $('oex').innerHTML = st.c.ex.map((x, i) => `<div class="oe"><input id="n${i}" maxlength="40" value="${esc(x[0] || T.ex[i])}" aria-label="${T.exn(i + 1)}"><span class="eu"><input id="p${i}" type="number" inputmode="numeric" min="0" max="9999" value="${x[1]}" aria-label="${T.exp(i + 1)}">€</span></div>`).join('');
+  $('priv').href = `https://klikweb.lv/${st.lang}/dati/`;
   for (const k in LIM) $('c-' + k).value = st.c[k];
   $('sent').textContent = ''; $('cp').hidden = true; draw();
 }
@@ -63,12 +64,17 @@ $('mode').onchange = e => { st.mode = e.target.value; draw(); };
 $('gm').onclick = () => { st.g--; draw(); }; $('gp').onclick = () => { st.g++; draw(); };
 $('gex').onchange = e => { const i = +e.target.id[1]; st.on = [0, 1, 2].filter(x => x === i ? e.target.checked : st.on.includes(x)); draw(); };
 for (const l of ['lv', 'ru']) $('l' + l).onchange = () => { st.lang = l; lang(); };
-$('fm').onsubmit = e => {
+$('fm').onsubmit = async e => {
   e.preventDefault(); const c = st.c, body = [`${T.nm}: ${$('who').value}`, $('how').value, `${T.site}: ${$('site').value || '–'}`, '', T.pr, `${T.wdl}: ${eur(c.wd)}`, `${T.wel}: ${eur(c.we)}`, `${T.incl}: ${c.inc}`, `${T.moreL}: ${eur(c.more)}`, `${T.maxL}: ${c.max}`, `${T.minL}: ${c.min}`, ...c.ex.map((x, i) => x[1] ? `${exName(i)}: ${eur(x[1])}` : '').filter(Boolean)].join('\n');
-  $('sent').textContent = (CONTACT.email ? T.on(CONTACT.email) : T.off) + '\n\n' + body;
-  $('cp').hidden = false; $('cp').textContent = T.copy; $('cp').onclick = async () => { try { await navigator.clipboard.writeText(body); $('cp').textContent = T.done; } catch { getSelection().selectAllChildren($('sent')); } };
+  const show = t => { $('sent').textContent = t + '\n\n' + body; $('cp').hidden = false; $('cp').textContent = T.copy; $('cp').onclick = async () => { try { await navigator.clipboard.writeText(body); $('cp').textContent = T.done; } catch { getSelection().selectAllChildren($('sent')); } }; };
+  if (FORM) {
+    const b = $('go'); b.disabled = true; $('cp').hidden = true; $('sent').textContent = T.busyS;
+    try { const r = await fetch(FORM, { method: 'POST', body: new URLSearchParams({ name: $('who').value, contact: $('how').value, type: 'Viesu kalendārs', about: body, website: $('trap').value }), headers: { Accept: 'application/json' } }); if (!r.ok) throw 0; $('sent').textContent = T.okS; $('fm').reset(); }
+    catch { show(T.fail(CONTACT.email)); }
+    b.disabled = false; return;
+  }
+  show(CONTACT.email ? T.on(CONTACT.email) : T.off);
   if (CONTACT.email) location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(T.mail)}&body=${encodeURIComponent(body)}`;
 };
-$('who2').textContent = [CONTACT.name, CONTACT.email, CONTACT.phone].filter(Boolean).join(', ');
 lang();
 }
