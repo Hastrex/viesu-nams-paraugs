@@ -53,7 +53,7 @@ function lang() {
   $('ph').alt = T.alt; $('mode').setAttribute('aria-label', T.modes); $('gm').setAttribute('aria-label', T.less); $('gp').setAttribute('aria-label', T.more);
   $('oex').innerHTML = st.c.ex.map((x, i) => `<div class="oe"><input id="n${i}" maxlength="40" value="${esc(x[0] || T.ex[i])}" aria-label="${T.exn(i + 1)}"><span class="eu"><input id="p${i}" type="number" inputmode="numeric" min="0" max="9999" value="${x[1]}" aria-label="${T.exp(i + 1)}">€</span></div>`).join('');
   for (const k in LIM) $('c-' + k).value = st.c[k];
-  $('sent').textContent = ''; draw();
+  $('sent').textContent = ''; $('cp').hidden = true; draw();
 }
 $('own').oninput = e => { const id = e.target.id, i = +id[1]; if (id.startsWith('c-')) { const k = id.slice(2); st.c[k] = fit(k, e.target.value); } else if (id[0] === 'n') st.c.ex[i][0] = e.target.value === T.ex[i] ? '' : e.target.value; else st.c.ex[i][1] = Math.min(9999, Math.max(0, Math.round(+e.target.value) || 0)); draw(); };
 $('own').onchange = e => { const id = e.target.id; if (id.startsWith('c-')) e.target.value = st.c[id.slice(2)]; else if (id[0] === 'p') e.target.value = st.c.ex[+id[1]][1]; else e.target.value = exName(+id[1]); };
@@ -66,6 +66,7 @@ for (const l of ['lv', 'ru']) $('l' + l).onchange = () => { st.lang = l; lang();
 $('fm').onsubmit = e => {
   e.preventDefault(); const c = st.c, body = [`${T.nm}: ${$('who').value}`, $('how').value, `${T.site}: ${$('site').value || '–'}`, '', T.pr, `${T.wdl}: ${eur(c.wd)}`, `${T.wel}: ${eur(c.we)}`, `${T.incl}: ${c.inc}`, `${T.moreL}: ${eur(c.more)}`, `${T.maxL}: ${c.max}`, `${T.minL}: ${c.min}`, ...c.ex.map((x, i) => x[1] ? `${exName(i)}: ${eur(x[1])}` : '').filter(Boolean)].join('\n');
   $('sent').textContent = (CONTACT.email ? T.on(CONTACT.email) : T.off) + '\n\n' + body;
+  $('cp').hidden = false; $('cp').textContent = T.copy; $('cp').onclick = async () => { try { await navigator.clipboard.writeText(body); $('cp').textContent = T.done; } catch { getSelection().selectAllChildren($('sent')); } };
   if (CONTACT.email) location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(T.mail)}&body=${encodeURIComponent(body)}`;
 };
 $('who2').textContent = [CONTACT.name, CONTACT.email, CONTACT.phone].filter(Boolean).join(', ');
