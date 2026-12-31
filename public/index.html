@@ -1,178 +1,66 @@
 <!DOCTYPE html>
-<html lang="lv">
-<head>
-<meta charset="utf-8">
-<title>Viesu nams Dūmakas</title>
-<meta name="description" content="Viesu nama mājaslapas paraugs: kāzas, pirts, cenas un pieteikuma forma. Viesu nams ir izdomāts.">
+<html lang="lv"><head><meta charset="utf-8">
+<title>Pīlādžu krasts</title>
+<meta name="description" content="Mājaslapas paraugs viesu namam: brīvo datumu kalendārs, cenas aprēķins un pieteikums bez starpniekiem.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2228);--ink:light-dark(#12313a,#eaf3f0);--soft:light-dark(#fbe3d6,#173a42);--line:light-dark(#c9d6d6,#34565d);--pond:#12414b;--red:#c2352b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(30px,4.4vw,42px)}h3{font-size:22px}
-p{margin:0;max-width:62ch}svg{display:block;width:100%}
-.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:0;border-radius:6px;background:var(--red);color:#fff;font:600 17px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.btn:hover{background:#a52a21}:focus-visible{outline:3px solid #f2a65a;outline-offset:3px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-
-<style>
-.demo{background:#f7d9a8;color:#3b2410;font-size:15px;padding:8px max(5vw,16px);text-align:center}.demo p{margin:auto}
-.hero{background:#12414b;color:#fff}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12px max(5vw,16px)}
-.top b{font:600 24px Fraunces,Georgia,serif;margin-right:auto}
-.top a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.top a:hover{text-decoration:underline}
-#lang{min-height:44px;min-width:60px;border:1px solid #9cc3c4;border-radius:6px;background:none;color:#fff;font:600 16px Figtree,sans-serif;cursor:pointer}
-.scene{height:clamp(270px,44vw,500px)}.scene svg{height:100%}
-.say{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding:28px max(5vw,16px) 44px;max-width:1290px;margin:auto}
-.say div{display:grid;gap:18px;justify-items:start}
-@media(max-width:640px){.say{grid-template-columns:minmax(0,1fr)}.top nav{order:3;width:100%}}
-.top nav{display:flex;gap:20px}
-</style>
-<div class="demo"><p data-en="Sample website. The guest house, prices and contacts are made up.">Mājaslapas paraugs. Viesu nams, cenas un kontakti ir izdomāti.</p></div>
-<header class="hero">
-<div class="top"><b>Dūmakas</b>
-<nav><a href="#kazas" data-en="Weddings">Kāzas</a><a href="#pirts" data-en="Sauna">Pirts</a><a href="#cenas" data-en="Prices">Cenas</a></nav>
-<button id="lang" type="button" aria-label="Switch to English">EN</button></div>
-<div class="scene"><svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Pirts un viesu nams pie dīķa vasaras vakarā">
-<defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5d6f9c"/><stop offset=".55" stop-color="#e79a8d"/><stop offset="1" stop-color="#fbd29a"/></linearGradient>
-<linearGradient id="wat" x2="0" y2="1"><stop stop-color="#e9a48d"/><stop offset=".5" stop-color="#5f7c8c"/><stop offset="1" stop-color="#12414b"/></linearGradient>
-<linearGradient id="sm" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
-</defs>
-<rect width="1200" height="340" fill="url(#sky)"/>
-<circle cx="800" cy="246" r="44" fill="#fff0c4"/>
-<path d="M0 270q90-46 190-22t210-14 230 12 220-18 190 16 160-14v110H0z" fill="#8a7a93"/>
-<path d="M0 300q60-40 130-24t150-22 170 26 190-14 180 12 200-20 180 14v76H0z" fill="#4d5f74"/>
-<path d="M0 322q300-26 620-10t580-8v60H0z" fill="#5c7a4c"/>
-<rect y="350" width="1200" height="150" fill="url(#wat)"/>
-<path d="M0 334q280-10 560 8t640-6v18q-320 14-640 4T0 366z" fill="#3e5e3c"/>
-<!-- maja -->
-<path d="M760 236h270v102H760z" fill="#d9b78a"/><path d="M930 236h100v102H930z" fill="#b48a62"/>
-<path d="M738 240l62-78h200l54 78z" fill="#8d3b33"/><path d="M1000 162l54 78H930z" fill="#6f2b28"/>
-<path d="M860 146h22v30h-22z" fill="#7b5044"/>
-<g fill="#ffe08a" stroke="#fff6df" stroke-width="4"><path d="M782 262h34v38h-34zM836 262h34v38h-34zM952 262h34v38h-34z"/></g>
-<path d="M890 266h30v72h-30z" fill="#5e3a2c"/>
-<!-- lampinas -->
-<path d="M452 210q80 58 158 20t150-6" fill="none" stroke="#3a3340" stroke-width="2"/>
-<g fill="#fff1b0"><circle cx="478" cy="228" r="5"/><circle cx="510" cy="242" r="5"/><circle cx="545" cy="247" r="5"/><circle cx="580" cy="242" r="5"/><circle cx="614" cy="229" r="5"/><circle cx="650" cy="219" r="5"/><circle cx="688" cy="216" r="5"/><circle cx="726" cy="219" r="5"/></g>
-<!-- galds -->
-<path d="M530 308h190v9H530z" fill="#fffaf0"/><path d="M530 317h190l-4 14H534z" fill="#e5d6c4"/><path d="M546 331h6v16h-6zM698 331h6v16h-6z" fill="#5e3a2c"/>
-<g fill="#c2352b"><circle cx="570" cy="302" r="6"/><circle cx="625" cy="302" r="6"/><circle cx="680" cy="302" r="6"/></g>
-<!-- pirts -->
-<path d="M352 158c-24-40 30-58 4-104 44 34 6 66 24 104z" fill="url(#sm)"/>
-<path d="M354 156h24v44h-24z" fill="#58423f"/>
-<path d="M232 256h210v96H232z" fill="#7a4c35"/><path d="M360 256h82v96h-82z" fill="#5c3728"/>
-<g stroke="#5c3728" stroke-width="3"><path d="M232 274h128M232 292h128M232 310h128M232 328h128"/></g>
-<path d="M208 260l72-82h130l58 82z" fill="#39464f"/><path d="M410 178l58 82H360z" fill="#28343c"/>
-<path d="M256 276h44v36h-44z" fill="#ffd76f" stroke="#f3e2c6" stroke-width="4"/><path d="M382 280h34v72h-34z" fill="#ffcf66"/>
-<path d="M300 352h170l26 58h-24l-18-40H300z" fill="#a87a55"/><path d="M318 370h9v34h-9zM412 370h9v40h-9z" fill="#5c3728"/>
-<!-- atspulgi -->
-<g fill="#ffdf8a" opacity=".55"><path d="M262 384h34v5h-34zM268 398h24v4h-24zM786 374h28v5h-28zM840 374h28v5h-28zM792 388h18v4h-18zM954 374h30v5h-30zM772 404h60v4h-60zM784 420h36v3h-36z"/></g>
-<!-- berzi, niedres -->
-<g fill="#f4efe6"><path d="M92 120h14l4 236H88zM1112 96h16l5 254h-26z"/></g><g fill="#2f2b30"><path d="M91 180h12v4H91zM96 226h12v4H96zM89 282h12v4H89zM1112 160h12v4h-12zM1116 220h13v4h-13zM1109 280h13v4h-13z"/></g>
-<path d="M100 30c60 0 92 58 80 112s-52 66-86 62-82-32-78-90S52 30 100 30z" fill="#5f8a4c"/><path d="M100 30c-48 0-80 34-84 84s34 86 78 90c-40-54-44-120 6-174z" fill="#41683d"/>
-<path d="M1120 0c60 6 90 62 78 122s-54 78-88 72-84-46-74-106S1070-4 1120 0z" fill="#5f8a4c"/><path d="M1198 122c-12 60-54 78-88 72 46-40 62-120 10-194 60 6 90 62 78 122z" fill="#41683d"/>
-<g stroke="#1d3a33" stroke-width="5" stroke-linecap="round" fill="none"><path d="M30 500q6-70-6-124M62 500q0-60 14-104M98 500q-2-50 4-84M1090 500q2-60-8-96M1128 500q0-80 10-126M1170 500q-4-60 8-104"/></g>
-<g fill="#6b3f2a"><rect x="18" y="352" width="11" height="34" rx="5"/><rect x="1133" y="350" width="11" height="34" rx="5"/><rect x="71" y="372" width="11" height="30" rx="5"/></g>
-</svg></div>
-<div class="say"><div><h1 data-en="Weddings, sauna and quiet evenings by the pond">Kāzas, pirts un klusi vakari pie dīķa</h1><a class="btn" href="#pieteikt" data-en="Ask about a date">Jautāt par datumu</a></div>
-<p data-en="A country guest house in Latvia for celebrations of up to 60 guests, with beds for 30. The whole place is yours: no strangers next door.">Lauku viesu nams svinībām līdz 60 viesiem, ar naktsmītnēm 30 cilvēkiem. Visa māja un pagalms ir tikai Jūsu.</p></div>
-</header>
-
-<style>
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 56px;align-items:center}
-.txt{display:grid;gap:18px}.txt ul{margin:0;padding:0;list-style:none}.txt li{padding:11px 0;border-top:1px solid var(--line)}.txt li b{display:block}
-.pic{border-radius:10px;overflow:hidden}
-#pirts{background:#7a2f2a;color:#fff}#pirts li{border-color:#b56d62}
-</style>
-<section class="band" id="kazas"><div class="in duo">
-<div class="txt"><h2 data-en="A wedding with room to dance">Kāzas, kur pietiek vietas dejām</h2>
-<p data-en="Hold the ceremony by the water, dinner in the hall and dance in the yard until morning.">Ceremonija pie ūdens, vakariņas zālē un dejas pagalmā līdz rītam.</p>
-<ul><li><b data-en="Hall for 60 guests">Zāle 60 viesiem</b><span data-en="Tables, chairs, tableware and a kitchen for your caterers">Galdi, krēsli, trauki un virtuve Jūsu pavāriem</span></li>
-<li><b data-en="Beds for 30">Naktsmītnes 30 viesiem</b><span data-en="8 rooms, plus space for tents and campers">8 istabas, kā arī vieta teltīm un kemperiem</span></li>
-<li><b data-en="Rain plan included">Risinājums lietum</b><span data-en="A covered terrace seats everyone">Zem terases jumta pietiek vietas visiem</span></li></ul></div>
-<div class="pic"><svg viewBox="0 0 560 440" role="img" aria-label="Klāts kāzu galds ar ziediem un svecēm">
-<rect width="560" height="440" fill="#f3b9a0"/><path d="M0 0h560v96q-280 70-560 0z" fill="#e58f7c"/>
-<path d="M0 60q140 80 280 40t280-30" fill="none" stroke="#5e3a2c" stroke-width="3"/><g fill="#fff3bd"><circle cx="60" cy="90" r="9"/><circle cx="130" cy="108" r="9"/><circle cx="204" cy="112" r="9"/><circle cx="280" cy="101" r="9"/><circle cx="356" cy="86" r="9"/><circle cx="430" cy="78" r="9"/><circle cx="506" cy="74" r="9"/></g>
-<path d="M0 300h560v140H0z" fill="#fffaf2"/><path d="M0 300h560v22H0z" fill="#ecdccb"/>
-<g fill="#fff"><path d="M118 190h14v100h-14zM428 170h14v120h-14z"/></g><g fill="#f7b733"><path d="M125 156q16 20 0 34-16-14 0-34zM435 136q16 20 0 34-16-14 0-34z"/></g><path d="M104 288h42v14h-42zM414 288h42v14h-42z" fill="#b98a3e"/>
-<path d="M240 224h80l-12 80h-56z" fill="#12414b"/><path d="M296 224h24l-12 80h-22z" fill="#0c2e36"/>
-<g fill="#4c7443"><path d="M280 226q-90-10-104-70 74 0 104 70zM280 226q90-10 104-70-74 0-104 70zM280 226q-44-56-18-112 42 46 18 112z"/></g>
-<g fill="#c2352b"><circle cx="232" cy="172" r="26"/><circle cx="326" cy="166" r="28"/></g><g fill="#fff"><circle cx="280" cy="142" r="28"/><circle cx="280" cy="200" r="22"/></g><g fill="#f7b733"><circle cx="280" cy="142" r="9"/><circle cx="280" cy="200" r="7"/><circle cx="232" cy="172" r="8"/><circle cx="326" cy="166" r="9"/></g>
-<g fill="#fff" stroke="#d9c6b2" stroke-width="4"><ellipse cx="130" cy="372" rx="78" ry="26"/><ellipse cx="430" cy="372" rx="78" ry="26"/></g><g fill="#f6e4d6"><ellipse cx="130" cy="370" rx="46" ry="14"/><ellipse cx="430" cy="370" rx="46" ry="14"/></g></svg></div>
-</div></section>
-
-<section class="band" id="pirts"><div class="in duo">
-<div class="pic"><svg viewBox="0 0 560 400" role="img" aria-label="Pirts lāva ar slotu, spaini un karstu krāsni">
-<rect width="560" height="400" fill="#c98f5c"/><g stroke="#a86f42" stroke-width="4"><path d="M0 50h560M0 100h560M0 150h560M0 200h560M0 250h560"/></g>
-<path d="M0 206h350v28H0z" fill="#efc58f"/><path d="M0 234h350v14H0z" fill="#8f5c36"/><path d="M0 296h400v28H0z" fill="#efc58f"/><path d="M0 324h400v76H0z" fill="#8f5c36"/>
-<path d="M60 44h100v84H60z" fill="#f7c9a0" stroke="#7a4c2c" stroke-width="9"/><path d="M64 100q46-24 92 0v24H64z" fill="#5f8a4c"/>
-<path d="M186 146h66l-8 60h-50z" fill="#7d4e2f"/><path d="M188 158h62M191 188h56" stroke="#d8b13f" stroke-width="6"/><path d="M230 148l54-52" stroke="#efc58f" stroke-width="9" stroke-linecap="round"/>
-<path d="M70 296l70-22" stroke="#7d4e2f" stroke-width="14" stroke-linecap="round"/><path d="M136 276q40-54 116-40 34 20 8 46-62 26-124-6z" fill="#5f8a4c"/><path d="M136 276q60-10 128 2-60 30-128-2z" fill="#3e6238"/>
-<path d="M424 190h120v210H424z" fill="#2e3a40"/><path d="M510 190h34v210h-34z" fill="#202a2f"/><path d="M466 0h30v160h-30z" fill="#202a2f"/>
-<path d="M444 290h62v62h-62z" fill="#f7a63a"/><path d="M475 298q26 28 0 50-26-20 0-50z" fill="#fff0b0"/>
-<g fill="#8b9296"><ellipse cx="448" cy="182" rx="26" ry="17"/><ellipse cx="490" cy="176" rx="28" ry="20"/><ellipse cx="528" cy="184" rx="22" ry="15"/></g>
-<g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".6"><path d="M446 146q-18-24 0-46t0-44M526 146q-18-24 0-46t0-44"/></g></svg></div>
-<div class="txt"><h2 data-en="A wood-fired sauna, then straight into the pond">Malkas pirts, un pēc tam uzreiz dīķī</h2>
-<p data-en="We heat the sauna before you arrive. Birch whisks, towels and herbal tea are ready.">Pirti izkurinām pirms Jūsu ierašanās. Slotas, dvieļi un zāļu tēja jau gaida.</p>
-<ul><li><b data-en="Sauna for 8 people">Pirts 8 cilvēkiem</b><span data-en="With a lounge, fireplace and terrace above the water">Ar atpūtas telpu, kamīnu un terasi virs ūdens</span></li>
-<li><b data-en="Outdoor hot tub">Kubls ārā</b><span data-en="Heated all year round">Kurinām visu gadu</span></li>
-<li><b data-en="Fishing, boat and SUP boards">Makšķerēšana, laiva un SUP dēļi</b><span data-en="Free for overnight guests">Bez maksas viesiem, kas paliek pa nakti</span></li></ul></div>
-</div></section>
-
-<style>
-.pr{margin:26px 0 14px}.pr div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
-.pr span{display:block;opacity:.85}.pr strong{font:600 clamp(24px,4vw,34px) Fraunces,Georgia,serif;white-space:nowrap;flex:none}
-#pieteikt{background:var(--soft)}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
-label{display:grid;gap:6px;font-weight:600}.w{grid-column:1/-1}
-input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid light-dark(#72898d,#7fa0a4);border-radius:6px;background:var(--bg);color:var(--ink);font:16px Figtree,system-ui,sans-serif}
-#ok{font-weight:600}
-footer{background:var(--pond);color:#fff}footer .in{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between}footer b{font:600 24px Fraunces,Georgia,serif}
-</style>
-<section class="band" id="cenas"><div class="in"><h2 data-en="Prices">Cenas</h2>
-<div class="pr">
-<div><p><b data-en="Wedding weekend">Kāzu nedēļas nogale</b><span data-en="Friday to Sunday, whole place, hall, 30 beds and sauna">No piektdienas līdz svētdienai: visa teritorija, zāle, 30 gultasvietas un pirts</span></p><strong>1 400 €</strong></div>
-<div><p><b data-en="Celebration for one day">Svinības vienai dienai</b><span data-en="Hall, kitchen and yard, up to 60 guests">Zāle, virtuve un pagalms, līdz 60 viesiem</span></p><strong>450 €</strong></div>
-<div><p><b data-en="Sauna evening">Pirts vakars</b><span data-en="4 hours, up to 8 people">4 stundas, līdz 8 cilvēkiem</span></p><strong>120 €</strong></div>
-<div><p><b data-en="Room for two">Istaba diviem</b><span data-en="One night with breakfast">Viena nakts ar brokastīm</span></p><strong>60 €</strong></div>
-</div><p data-en="Sample prices, to show how a price list looks.">Cenas ir paraugs, lai parādītu, kā izskatās cenrādis.</p></div></section>
-
-<section class="band" id="pieteikt"><div class="in duo" style="align-items:start">
-<div class="txt"><h2 data-en="Is your date free?">Vai Jūsu datums ir brīvs?</h2><p data-en="Write to us directly, without a booking site in between. Tell us the date and the number of guests, and we will reply with a price.">Rakstiet mums tieši, bez rezervāciju vietnes starpniecības. Norādiet datumu un viesu skaitu, un mēs atbildēsim ar cenu.</p></div>
-<form id="f">
-<label class="w"><span data-en="Name">Vārds</span><input id="vards" required autocomplete="name"></label>
-<label class="w"><span data-en="Phone or e-mail">Tālrunis vai e-pasts</span><input id="kontakts" required></label>
-<label><span data-en="Date">Datums</span><input id="datums" type="date" required></label>
-<label><span data-en="Guests">Viesu skaits</span><input id="viesi" type="number" min="1" max="60" value="30"></label>
-<label class="w"><span data-en="Occasion">Pasākums</span><select id="veids"><option value="k" data-en="Wedding">Kāzas</option><option value="s" data-en="Other celebration">Citas svinības</option><option value="p" data-en="Sauna evening">Pirts vakars</option><option value="n" data-en="Overnight stay">Nakšņošana</option></select></label>
-<label class="w"><span data-en="Anything else">Ko vēl mums zināt</span><textarea id="zina" rows="3"></textarea></label>
-<div class="w"><button class="btn" data-en="Send request">Nosūtīt pieteikumu</button></div>
-<p id="ok" class="w" role="status"></p>
-</form></div></section>
-
-<footer class="band"><div class="in"><div><b>Dūmakas</b><p data-en="A fictional guest house. Sample website.">Izdomāts viesu nams. Mājaslapas paraugs.</p></div><p data-en="On a real site, your phone, e-mail, map and Facebook link go here.">Īstā lapā šeit būs Jūsu tālrunis, e-pasts, karte un saite uz Facebook.</p></div></footer>
-
-<script>
-{
-const all=[...document.querySelectorAll('[data-en]')],btn=document.getElementById('lang'),ok=document.getElementById('ok'),f=document.getElementById('f');
-all.forEach(e=>e.dataset.lv=e.textContent);
-let en=false,sent=false;
-const msg=()=>ok.textContent=sent?(en?'This is a sample, so nothing was sent. On a real site the request would reach the owner by e-mail.':'Šis ir paraugs, tāpēc nekas netika nosūtīts. Īstā lapā pieteikums nonāktu saimnieka e-pastā.'):'';
-const set=v=>{en=v;all.forEach(e=>e.textContent=en?e.dataset.en:e.dataset.lv);document.documentElement.lang=en?'en':'lv';btn.textContent=en?'LV':'EN';btn.setAttribute('aria-label',en?'Pārslēgt uz latviešu valodu':'Switch to English');msg()};
-btn.addEventListener('click',()=>{set(!en);try{localStorage.setItem('lang',en?'en':'lv')}catch{}});
-try{if(localStorage.getItem('lang')==='en')set(true)}catch{}
-f.addEventListener('submit',e=>{e.preventDefault();sent=true;f.reset();msg()});
-}
-</script>
-</body>
-</html>
+:root{color-scheme:light;--pine:#14382f;--ink:#14211d;--mid:#52605b;--line:#cfd8d4;--red:#b3261e;--lake:#e3ecee;--sel:#14382f}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.55 Onest,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+.pad{padding-inline:max(16px,5vw)}.in{max-width:1240px;margin:auto}.band{padding-block:clamp(44px,6vw,88px)}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}h1{font-size:clamp(34px,5vw,66px)}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:21px;letter-spacing:-.01em;line-height:1.25}
+p{margin:0;max-width:62ch}.mut{color:var(--mid);font-size:15px}a{color:inherit}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#demo{background:var(--ink);color:#fff;font-size:14px;padding-block:9px;text-align:center}#demo p{margin:auto;max-width:none}
+header .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:12px}.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;text-decoration:none;margin-right:auto;min-height:44px}.logo svg{width:34px;height:34px}
+nav{display:flex;gap:4px 26px}nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.seg{display:flex;gap:2px}.seg label{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:4px 10px;border-radius:4px;cursor:pointer}.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.seg label:has(:checked){background:var(--pine);color:#fff}label:has(>input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+#hero{position:relative}#hero>img{display:block;width:100%;height:min(68vh,680px);min-height:380px;object-fit:cover;object-position:20% 25%;background:#9db3ae}
+#hero .box{position:absolute;left:0;bottom:0;background:#fff;padding:clamp(20px,2.6vw,36px) clamp(20px,3.5vw,52px) 0 max(16px,5vw);width:min(780px,86%)}#hero p{margin-top:14px;font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:0;border-radius:4px;background:var(--red);color:#fff;font:500 16px/1.2 Onest,sans-serif;text-decoration:none;cursor:pointer}.btn:hover{background:#8f1c16}
+#kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 34px}#kinds label{position:relative;border:2px solid var(--line);border-radius:4px;padding:14px 16px;cursor:pointer;min-height:44px}#kinds input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}#kinds label:has(:checked){border-color:var(--pine);background:var(--pine);color:#fff}#kinds b{display:block;font-size:18px;font-weight:700;line-height:1.25}#kinds span{font-size:14px}
+.book{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px clamp(28px,4.5vw,72px);align-items:start}
+.cal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.mh{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:700}.mh button{width:44px;height:44px;border:2px solid var(--pine);border-radius:4px;background:#fff;cursor:pointer;font:700 20px/1 Onest;color:var(--pine)}.mh button:disabled{border-color:var(--line);color:#8a9691;cursor:default}
+.dg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:6px;row-gap:3px}.dg i{font-style:normal;font-size:13px;color:var(--mid);text-align:center;padding:4px 0}
+.dg button{min-height:44px;border:0;padding:0;background:#fff;color:var(--ink);font:500 16px/1 Onest,sans-serif;cursor:pointer;position:relative}.dg button:hover:not(:disabled){background:var(--lake)}.dg button:disabled{cursor:default;color:#66736e}.dg .bz{background:repeating-linear-gradient(135deg,#eceeed 0 4px,#dcdfde 4px 8px);font-weight:400}.dg .past{color:#76827d;font-weight:400}.dg .mid{background:#c9dbd4}.dg .end,.dg .end:hover:not(:disabled){background:var(--pine);color:#fff}.dg .s{border-radius:4px 0 0 4px}.dg .e{border-radius:0 4px 4px 0}.dg .s.e{border-radius:4px}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14px;color:var(--mid)}.key span{display:flex;align-items:center;gap:8px}.key i{width:20px;height:20px;border-radius:3px;border:1px solid #aab5b0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;border-bottom:1px solid var(--line);padding:6px 0}.step{display:flex;align-items:center;gap:4px}.step button{width:44px;height:44px;border:2px solid var(--pine);border-radius:4px;background:#fff;color:var(--pine);font:700 20px/1 Onest;cursor:pointer}.step b{min-width:44px;text-align:center;font-size:20px}
+.ex{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:50px;border-bottom:1px solid var(--line);cursor:pointer;padding:6px 0}.ex input{width:22px;height:22px;accent-color:var(--pine);margin:0}.ex b{font-weight:500;white-space:nowrap}
+#sum{margin:20px 0 0}#sum div{display:flex;justify-content:space-between;gap:16px;padding:5px 0}dd{margin:0;white-space:nowrap}.tot{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;border-top:3px solid var(--pine);margin-top:10px;padding-top:14px}.big{font-size:clamp(40px,4.6vw,58px);font-weight:700;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+#warn{margin-top:14px;font-weight:500;color:var(--red)}#warn:empty{display:none}
+.pic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px 20px;margin-top:32px}.pic figure{margin:0}.pic img{display:block;width:100%;height:auto;object-fit:cover;border-radius:4px;background:#ccd6d2}.pic figcaption{padding-top:14px}.pic p{color:var(--mid);margin-top:4px}
+.pic figure:nth-child(1){grid-column:span 7}.pic figure:nth-child(2){grid-column:span 5}.pic figure:nth-child(3){grid-column:span 5}.pic figure:nth-child(4){grid-column:span 7}.pic figure:nth-child(1) img,.pic figure:nth-child(2) img,.pic figure:nth-child(3) img,.pic figure:nth-child(4) img{height:clamp(240px,33vw,440px)}
+table{border-collapse:collapse;width:100%;margin-top:22px}td{padding:13px 16px 13px 0;border-bottom:1px solid #b9c8cb;vertical-align:top}td:last-child{text-align:right;padding-right:0;font-weight:700;white-space:nowrap}
+.lake{background:var(--lake)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(32px,6vw,90px);align-items:start}
+.pine{background:var(--pine);color:#fff}.pine .lab{color:#cfe0d9}.lab{display:block;font-size:14px;margin-bottom:4px}
+input[type=text],textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #6b7772;border-radius:4px;min-height:48px;padding:9px 12px;width:100%}form{display:grid;gap:16px;margin-top:24px}
+#mine{white-space:pre-line;border-left:0;background:#0d2a23;border-radius:4px;padding:18px 20px;margin-top:24px}#sent{background:#fff;color:var(--ink);border-radius:4px;padding:18px;margin-top:18px;white-space:pre-line;overflow-wrap:anywhere}#sent:empty{display:none}.info{margin-top:28px}.info p{margin-top:12px}.info b{display:block;font-weight:500;color:#cfe0d9;font-size:14px}
+footer{background:var(--ink);color:#c8d2ce;font-size:14px;padding-block:24px}footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+.nx0{visibility:hidden}@media(max-width:1100px){.book{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){nav{order:3;width:100%;justify-content:space-between}.cal,.two,#kinds{grid-template-columns:minmax(0,1fr)}.cal>div:nth-child(2){display:none}.nx0{visibility:visible}.pic figure:nth-child(n){grid-column:span 12}#hero>img{height:46vh;min-height:280px}#hero .box{position:static;width:auto;padding-right:max(16px,5vw)}#kinds{gap:8px}#kinds label{padding:11px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div id="demo" class="pad"><p data-r="Это пример сайта: гостевой дом, цены, занятые даты и контакты вымышлены." data-e="This is a sample website: the guest house, prices, booked dates and contacts are made up.">Šis ir mājaslapas paraugs: viesu nams, cenas, aizņemtie datumi un kontakti ir izdomāti.</p></div>
+<header class="pad"><div class="in"><a class="logo" href="#hero"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3L3 14v17h28V14z" fill="#b3261e"/><path d="M13 31V20h8v11z" fill="#fff"/><path d="M1 15.500 17 2.500l16 13" fill="none" stroke="#14382f" stroke-width="3"/></svg>Pīlādžu krasts</a>
+<nav><a href="#datumi" data-r="Даты и цена" data-e="Dates and price">Datumi un cena</a><a href="#cenas" data-r="Цены" data-e="Prices">Cenas</a><a href="#kontakti" data-r="Контакты" data-e="Contacts">Kontakti</a></nav>
+<div class="seg" role="radiogroup" aria-label="Valoda / Язык / Language"><label lang="lv"><input type="radio" name="lang" value="lv" id="llv">LV</label><label lang="ru"><input type="radio" name="lang" value="ru" id="lru">RU</label><label lang="en"><input type="radio" name="lang" value="en" id="len">EN</label></div></div></header>
+<main>
+<section id="hero"><img src="img/house.jpg" id="i0" alt=""><div class="box"><h1 data-r="Гостевой дом у озера" data-e="A guest house by the lake">Viesu nams ezera krastā</h1><p data-r="Восемь комнат, зал на 40 гостей, баня и купель. Выберите даты и сразу увидите цену." data-e="Eight rooms, a hall for 40 guests, a sauna and a hot tub. Pick your dates and see the price at once.">Astoņas istabas, zāle 40 viesiem, pirts un kubls. Izvēlieties datumus un uzreiz redzēsiet cenu.</p></div></section>
+<section class="pad band" id="datumi"><div class="in"><h2 data-r="Когда вас ждать?" data-e="When would you like to come?">Kad jūs gaidīt?</h2><div id="kinds" role="radiogroup"></div>
+<div class="book"><div><div class="cal" id="cal"></div><div class="key"><span><i style="background:#14382f"></i><span data-r="Ваши даты" data-e="Your dates">Jūsu datumi</span></span><span><i class="bz" style="background:repeating-linear-gradient(135deg,#eceeed 0 4px,#dcdfde 4px 8px)"></i><span data-r="Занято" data-e="Booked">Aizņemts</span></span></div><p class="mut" id="hint" style="margin-top:12px"></p></div>
+<div><div class="row"><span data-r="Гостей" data-e="Guests">Viesu skaits</span><div class="step"><button id="gm" type="button">−</button><b id="g" aria-live="polite"></b><button id="gp" type="button">+</button></div></div><div id="ex"></div><p id="warn" role="status"></p><dl id="sum"></dl><div class="tot"><div aria-live="polite"><span class="lab" data-r="Итого, НДС включён" data-e="Total, VAT included">Kopā ar PVN</span><div class="big" id="tot"></div></div><a class="btn" id="ask" href="#kontakti" data-r="Спросить об этих датах" data-e="Ask about these dates">Pieteikt šos datumus</a></div></div></div></div></section>
+<section class="pad band" style="padding-top:0"><div class="in"><h2 data-r="Что есть на месте" data-e="What you will find here">Kas ir uz vietas</h2><div class="pic">
+<figure><img src="img/hall.jpg" loading="lazy" alt=""><figcaption><h3 data-r="Зал для праздника" data-e="Hall for celebrations">Zāle svinībām</h3><p data-r="До 40 гостей, столы, посуда и кухня для ваших поваров." data-e="Up to 40 guests, with tables, tableware and a kitchen for your own cooks.">Līdz 40 viesiem, ar galdiem, traukiem un virtuvi jūsu pavāriem.</p></figcaption></figure>
+<figure><img src="img/sauna.jpg" loading="lazy" alt=""><figcaption><h3 data-r="Дровяная баня" data-e="Wood-fired sauna">Malkas pirts</h3><p data-r="На 8 человек. К вашему приезду она уже натоплена." data-e="For 8 people, heated before you arrive.">8 cilvēkiem. Līdz jūsu atbraukšanai tā jau ir sakurta.</p></figcaption></figure>
+<figure><img src="img/tub.jpg" loading="lazy" alt=""><figcaption><h3 data-r="Купель под деревьями" data-e="Hot tub under the trees">Kubls zem kokiem</h3><p data-r="Горячая вода круглый год, до 4 человек сразу." data-e="Hot water all year round, up to 4 people at a time.">Karsts ūdens visu gadu, vienlaikus līdz 4 cilvēkiem.</p></figcaption></figure>
+<figure><img src="img/bed.jpg" loading="lazy" alt=""><figcaption><h3 data-r="Восемь комнат на двоих" data-e="Eight double rooms">Astoņas divvietīgas istabas</h3><p data-r="Постельное бельё и полотенца уже в комнате." data-e="Bed linen and towels are in the room.">Gultas veļa un dvieļi jau ir istabā.</p></figcaption></figure></div></div></section>
+<section class="pad band lake" id="cenas"><div class="in"><h2 data-r="Цены" data-e="Prices">Cenas</h2><div class="two" id="pr" style="row-gap:0"></div><p class="mut" style="margin-top:18px" data-r="НДС включён. Выходные: ночи с пятницы на субботу и с субботы на воскресенье." data-e="VAT included. Weekend means Friday and Saturday nights.">PVN iekļauts. Brīvdienas ir piektdienas un sestdienas nakts.</p></div></section>
+<section class="pad band pine" id="kontakti"><div class="in two"><div><h2 data-r="Напишите нам напрямую" data-e="Write to us directly">Rakstiet mums tieši</h2><form id="fm"><label><span class="lab" data-r="Имя" data-e="Name">Vārds</span><input type="text" id="who" required autocomplete="name"></label><label><span class="lab" data-r="Телефон или эл. почта" data-e="Phone or email">Tālrunis vai e-pasts</span><input type="text" id="how" required></label><label><span class="lab" data-r="Что ещё нам знать?" data-e="Anything else we should know?">Kas vēl mums jāzina?</span><textarea id="msg" rows="4"></textarea></label><button class="btn" style="justify-self:start" data-r="Отправить" data-e="Send">Nosūtīt</button></form><div id="sent" role="status"></div></div>
+<div><h3 data-r="Ваш выбор" data-e="Your choice">Jūsu izvēle</h3><div id="mine"></div><div class="info"><p><b data-r="Телефон" data-e="Phone">Tālrunis</b>+371 555 0142</p><p><b data-r="Эл. почта" data-e="Email">E-pasts</b>ciemos@piladzu-krasts.example</p><p><b data-r="Заезд и выезд" data-e="Check-in and check-out">Ierašanās un izbraukšana</b><span data-r="С 15:00 и до 12:00" data-e="From 15:00 and until 12:00">No 15.00 un līdz 12.00</span></p></div></div></div></section>
+</main>
+<footer class="pad"><div class="in"><span>Pīlādžu krasts</span><span data-r="Пример сайта. Все данные вымышлены, фото с Pexels." data-e="Sample website. All details are made up, photos from Pexels.">Mājaslapas paraugs. Visi dati ir izdomāti, foto no Pexels.</span></div></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>
